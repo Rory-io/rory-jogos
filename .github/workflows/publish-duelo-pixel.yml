@@ -1,0 +1,27 @@
+name: Publish Duelo Pixel APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - duelo-pixel.apk.base64
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and validate APK
+        run: |
+          base64 --decode duelo-pixel.apk.base64 > Duelo-Pixel.apk
+          test -s Duelo-Pixel.apk
+      - name: Create public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="duelo-pixel-${GITHUB_SHA:0:7}"
+          gh release create "$tag" Duelo-Pixel.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Duelo Pixel APK de teste" \
+            --notes "APK de teste compartilhado pela Rory.io." \
+            --latest
