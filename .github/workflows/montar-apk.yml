@@ -1,0 +1,21 @@
+name: Montar APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'partes/parte-*'
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar arquivo e publicar
+        run: |
+          cat partes/parte-* | base64 -d > duelo-pixel.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add duelo-pixel.apk
+          git commit -m "Adicionar APK do Duelo Pixel" || exit 0
+          git push
