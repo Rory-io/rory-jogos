@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - apk_parts/duelo-pixel-06.b64
+      - apk_parts/duelo-pixel-24.b64
 permissions:
   contents: write
 jobs:
