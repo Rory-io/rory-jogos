@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - duelo-pixel.apk.base64
+      - apk_parts/duelo-pixel-06.b64
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Decode and validate APK
         run: |
-          base64 --decode duelo-pixel.apk.base64 > Duelo-Pixel.apk
+          cat apk_parts/duelo-pixel-*.b64 | base64 --decode > Duelo-Pixel.apk
           test -s Duelo-Pixel.apk
       - name: Create public release
         env:
